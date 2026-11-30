@@ -14,6 +14,7 @@ Initial review targets:
 ## Inputs
 
 - [How each AAIF working group works](DRAFT-how-each-aaif-wg-works.md): how each WG meets, where its work lives and how a contribution enters (draft).
+- [Where agentic commerce touches each AAIF group](DRAFT-agentic-commerce-cross-wg-seams.md): for each WG, where a purchase made by an agent touches its work and where Commerce input could help (draft).
 
 ## Leads
 
