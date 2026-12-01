@@ -2,7 +2,7 @@
 
 *Draft by Francesco Marinoni Moretto, read on 2026-11-30.*
 
-This note is offered as possible input to the list of cross-WG seams that Alex Frazer is collecting for the chairs' meetings, starting with the kill switch and delegation (Security and Privacy minutes, 2026-11-10); the seams were raised at the chairs' meeting of 2026-11-23 and the discussion continues at the next one (Security and Privacy minutes, 2026-11-24).
+This note is offered as possible input to the list of cross-WG seams that Alex Frazer is collecting for the chairs' meetings, starting with the kill switch and delegation (Security and Privacy minutes, 2026-11-10); the seams were raised at the chairs' meeting of 2026-11-23 and the discussion will continue (Security and Privacy minutes, 2026-11-24).
 
 For each group it gives three things:
 
@@ -10,7 +10,7 @@ For each group it gives three things:
 - what is already open in the group's public repository nearby;
 - where Commerce input might be useful.
 
-It lists offers of examples and scenarios, not requests to other groups.
+It lists examples and scenarios I can offer; it asks nothing of other groups.
 
 **Status of this note.** It is my own reading, open for correction. It is not a position of AAIF, of the Agentic Commerce WG or of any other group. Repository items are cited by number and title as read through the GitHub API on 2026-11-30; their content was not reviewed, and any link drawn between an item and commerce is my reading. No LFX recordings or summaries were used. A companion note, "How each AAIF working group works", describes how each group takes in contributions.
 
@@ -35,7 +35,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - Issue #5: cross-boundary evidence and audit row.
 - Issue #8: what a Capability Map score needs to know about the buyer's capacity and about who keeps which record for how long.
 
-**Where input might help:** once the inputs are merged into a working draft, other groups could cite its rows. Issues #5 and #8 touch work in Observability and Traceability, Identity and Trust, and Governance; Commerce would welcome a contact in each.
+**Where input might help:** once the inputs are merged into a working draft, other groups could cite its rows. Issues #5 and #8 touch work in Observability and Traceability, Identity and Trust, and Governance; a contact in each group would help.
 
 ## Identity and Trust
 
@@ -54,7 +54,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 **Where input might help:**
 
 - An open question: does the identity of the business behind an endpoint (S2) fit the I&T use cases, or is it better kept in Commerce?
-- Commerce can offer a use case on revocation as a merchant sees it: how a merchant learns, in time, that an agent's authority was withdrawn.
+- I can offer a use case on revocation as a merchant sees it: how a merchant learns, in time, that an agent's authority was withdrawn.
 
 ## Security and Privacy
 
@@ -84,7 +84,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - PR #75: the accountable principal.
 - PR #76: identity attribution and async trace (#50).
 
-**Where input might help:** Commerce issues #5 and #8 could be recorded as an inbound ask, as the liaison roster describes. Commerce can supply a disputed-purchase example for the trace model (#40).
+**Where input might help:** Commerce issues #5 and #8 could be recorded as an inbound ask, as the liaison roster describes. I can supply a disputed-purchase example for the trace model (#40).
 
 ## Governance, Risk and Regulatory
 
@@ -96,7 +96,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - PR #14: charter update with new tasks.
 - The September report describes the Phase 2 gap analysis against 16 governance themes, and new workstreams including a legal context schema and agentic evidence collection.
 
-**Where input might help:** if the themes or the planned legal context schema cover consumer-protection duties at checkout, Commerce can supply EU examples (order button, pre-contract information, withdrawal).
+**Where input might help:** if the themes or the planned legal context schema cover consumer-protection duties at checkout, I can supply EU examples (order button, pre-contract information, withdrawal).
 
 ## Workflows and Process Integration
 
@@ -109,7 +109,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - PR #42: hard-constraint human-in-the-loop pattern and autonomy graduation.
 - #60: a "Boundary" dimension in the use-case schema.
 
-**Where input might help:** Commerce can offer an agent purchase with buyer approval as a validation scenario, following the group's use-case validation guide and with public sources.
+**Where input might help:** I can offer an agent purchase with buyer approval as a validation scenario, following the group's use-case validation guide and with public sources.
 
 ## Accuracy and Reliability
 
@@ -121,7 +121,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - #12: quality thresholds and conformance.
 - PR #11: coverage claims.
 
-**Where input might help:** Commerce can offer the five test questions as question cards, if the gap analysis folder is the right place. They are questions, not evaluation criteria.
+**Where input might help:** I can offer the five test questions as question cards, if the gap analysis folder is the right place. They are questions, not evaluation criteria.
 
 ## Taxonomy and Landscape (workstream)
 
