@@ -121,7 +121,7 @@ The fifth is **stopping an agent**: who can stop an agent that is acting, and wh
 - #12: quality thresholds and conformance.
 - PR #11: coverage claims.
 
-**Where input might help:** I can offer the five test questions as question cards, if the gap analysis folder is the right place. They are questions, not evaluation criteria.
+**Where input might help:** I can offer the five test questions as question cards, if the gap analysis folder is the right place.
 
 ## Taxonomy and Landscape (workstream)
 
