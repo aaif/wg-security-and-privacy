@@ -1,0 +1,270 @@
+<meta charset="utf-8">
+<title>Security & Privacy 2026 Wrapped</title>
+<meta name="claude:search" content="A year-in-review page for a security and privacy working group, styled like a music app's annual recap. Readers scroll through bold colour bands with headline stats on calls, attendance, top topics, most-mentioned contributors, shipped work, milestones and news, then flip through a deck of shareable story cards. Also called a wrapped, year in review or annual recap.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1433;--blue:#3b4fd8;--teal:#4fc1c6;--yellow:#f7e463;--red:#e8452c;--white:#fff;--stone:#f0ece4}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--white);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,8vw,96px)}
+h2{font-size:clamp(32px,5vw,52px);max-width:18ch}
+p{margin:.6em 0;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,2vw,20px)}
+.small{font-size:14px;opacity:.85}
+.navy{background:var(--navy);color:var(--white)}
+.blue{background:var(--blue);color:var(--white)}
+.teal{background:var(--teal);color:var(--navy)}
+.yellow{background:var(--yellow);color:var(--navy)}
+.white{background:var(--white);color:var(--navy)}
+.red{background:var(--red);color:var(--navy)}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 span{color:var(--yellow);display:block}
+.kicker{font-size:18px;font-weight:600;margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.fig .big{font-size:clamp(36px,5vw,60px);color:var(--yellow)}
+.fig div:last-child{font-size:15px}
+.hero svg{width:100%;height:auto;max-height:62vh}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:32px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center}
+.row b{font-weight:600}
+.bar{height:34px;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:600;font-size:15px;min-width:2.6em}
+.blue .bar{background:var(--yellow);color:var(--navy)}
+.teal .bar,.yellow .bar{background:var(--navy);color:var(--white)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:260px;border-bottom:1px solid rgba(255,255,255,.5);position:relative}
+.col{flex:1;background:var(--yellow);border-radius:4px 4px 0 0;position:relative;cursor:default;outline-offset:2px}
+.col:hover,.col:focus{background:#fff}
+.col i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:600;font-size:14px}
+.axis{display:flex;gap:2px;font-size:13px;margin-top:6px}
+.axis span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;margin:4px 6px 0 0;font-size:15px}
+.note{margin-top:20px;padding:16px 20px;border-radius:12px;background:rgba(11,20,51,.08)}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.steps time{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;color:var(--teal);font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.stat .big{font-size:clamp(48px,7vw,88px);color:var(--red)}
+.stack{display:flex;flex-direction:column-reverse;gap:2px;flex:1}
+.stack div{border-radius:2px}
+.stack div:last-child{border-radius:4px 4px 2px 2px}
+.prs{display:flex;align-items:flex-end;gap:10px;height:220px;border-bottom:1px solid #9aa0b5;margin-top:24px}
+.prcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:default}
+.prcol i{font-style:normal;font-weight:600;font-size:14px;text-align:center;margin-bottom:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.news{columns:2 22em;column-gap:32px;margin-top:28px;padding:0;list-style:none}
+.news li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(11,20,51,.25)}
+.news b{display:block;font-size:14px}
+.bots{display:flex;gap:clamp(10px,3vw,28px);margin-top:28px;flex-wrap:wrap}
+.bot{width:72px;height:72px;border-radius:20px;background:var(--navy);position:relative}
+.bot::before,.bot::after{content:"";position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:var(--yellow)}
+.bot::before{left:16px}.bot::after{right:16px}
+.bot.x{opacity:.45}
+.joke{font-size:clamp(56px,11vw,150px)}
+.joke+p{font-size:20px}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px;outline-offset:4px}
+.deck figure{margin:0;flex:none;width:min(340px,76vw);scroll-snap-align:start}
+.deck img{width:100%;height:auto;border-radius:16px;display:block}
+.deck figcaption{font-size:14px;margin-top:8px}
+.ctl{display:flex;gap:10px;margin-top:14px}
+button{font:600 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--white);background:transparent;color:var(--white);cursor:pointer}
+button:hover{background:var(--white);color:var(--navy)}
+button:focus-visible,.col:focus-visible,.prcol:focus-visible,.deck:focus-visible{outline:3px solid var(--yellow)}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:4px 14px 4px 0;text-align:left}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{font-size:14px}
+@media(max-width:820px){.hero .in,.two,.grid3{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{max-height:340px}}
+@media(max-width:520px){.axis span:nth-child(even){visibility:hidden}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<section class="band navy hero">
+  <div class="in">
+    <div>
+      <p class="kicker">Agentic AI Foundation · Security &amp; Privacy Working Group</p>
+      <h1>Our 2026, <span>wrapped.</span></h1>
+      <p class="lede">From a February kickoff to a published Best Practices Guide and a new APAC session, here is the year in calls, PRs, topics and one very durable dad joke.</p>
+      <div class="figs">
+        <div class="fig"><div class="big">67</div><div>calls on the calendar</div></div>
+        <div class="fig"><div class="big">~57</div><div>hours together</div></div>
+        <div class="fig"><div class="big">189</div><div>people joined a call</div></div>
+        <div class="fig"><div class="big">89</div><div>organizations</div></div>
+      </div>
+    </div>
+    <svg viewBox="-300 -330 620 700" role="img" aria-label="A padlock wrapped like a present, with a yellow ribbon, a bow and a 2026 gift tag">
+      <defs>
+        <linearGradient id="hg-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebf7"/><stop offset="1" stop-color="#8f9bbd"/></linearGradient>
+        <linearGradient id="hg-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f25a40"/><stop offset="1" stop-color="#d63b22"/></linearGradient>
+        <clipPath id="hg-clip"><rect x="-210" y="-40" width="420" height="330" rx="46"/></clipPath>
+      </defs>
+      <circle cx="120" cy="-150" r="170" fill="#3b4fd8"/>
+      <circle cx="-230" cy="250" r="90" fill="#4fc1c6" opacity=".85"/>
+      <ellipse cx="30" cy="318" rx="250" ry="34" fill="#000" opacity=".25"/>
+      <path d="M-130 -40 V-130 A130 130 0 0 1 130 -130 V-40" fill="none" stroke="url(#hg-metal)" stroke-width="56" stroke-linecap="round"/>
+      <path d="M-150 -60 V-130 A150 150 0 0 1 -60 -268" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-210" y="-40" width="420" height="330" rx="46" fill="url(#hg-box)"/>
+      <g clip-path="url(#hg-clip)">
+        <rect x="120" y="-40" width="120" height="340" fill="#a9281a" opacity=".55"/>
+        <rect x="-210" y="236" width="420" height="60" fill="#a9281a" opacity=".35"/>
+        <rect x="-38" y="-40" width="76" height="340" fill="#f7e463"/>
+        <rect x="-210" y="88" width="420" height="72" fill="#f7e463"/>
+        <rect x="18" y="-40" width="20" height="340" fill="#d9c43f"/>
+        <rect x="-210" y="140" width="420" height="20" fill="#d9c43f"/>
+      </g>
+      <rect x="-206" y="-36" width="412" height="322" rx="42" fill="none" stroke="#ff8a70" stroke-width="6" stroke-opacity=".7"/>
+      <path d="M0 -40 C-70 -120 -150 -90 -120 -40 C-100 -10 -40 -20 0 -40 Z" fill="#f7e463"/>
+      <path d="M0 -40 C70 -120 150 -90 120 -40 C100 -10 40 -20 0 -40 Z" fill="#e3cd45"/>
+      <circle cx="0" cy="-40" r="26" fill="#d9c43f"/>
+      <circle cx="0" cy="118" r="30" fill="#0b1433"/>
+      <path d="M-16 128 L-24 192 H24 L16 128 Z" fill="#0b1433"/>
+      <path d="M150 -10 L232 40" stroke="#e6ebf7" stroke-width="5"/>
+      <g transform="rotate(14 262 92)">
+        <rect x="200" y="40" width="130" height="96" rx="14" fill="#4fc1c6"/>
+        <rect x="200" y="112" width="130" height="24" fill="#3aa5aa"/>
+        <circle cx="222" cy="62" r="9" fill="#0b1433"/>
+        <text x="268" y="106" text-anchor="middle" font-family="Red Hat Display, system-ui, sans-serif" font-weight="800" font-size="40" fill="#0b1433">2026</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band blue">
+  <div class="in">
+    <h2>We got on 67 calls, and attendance peaked at 34 twice</h2>
+    <p class="lede">The primary meeting drew between 15 and 34 people, with peaks on 2026-04-14 for the charter vote and on 2026-07-07. The APAC session launched in October, and two workstreams met almost every week from August on.</p>
+    <div class="two">
+      <div class="rows" id="calls"></div>
+      <div>
+        <div class="cols" id="att" role="img" aria-label="Attendance at each primary meeting in 2026, from 28 in February to 18 in December, peaking at 34 in April and July"></div>
+        <div class="axis" id="attx"></div>
+        <details><summary>See the attendance numbers</summary><div class="tw"><table id="attt"></table></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band teal">
+  <div class="in">
+    <h2>Taxonomy was on repeat all year</h2>
+    <p class="lede">Taxonomy came up 136 times across the 26 sets of meeting notes, ahead of the Best Practices Guide and identity.</p>
+    <div class="rows" id="genres" style="margin-top:28px"></div>
+    <p class="small">Mentions of each topic across the meeting notes in this repository. Privacy is left out, since it sits in the group's name.</p>
+  </div>
+</section>
+
+<section class="band yellow">
+  <div class="in">
+    <h2>Four voices carried the notes</h2>
+    <p class="lede">Matthew, Govindaraj, Fernando and Junjie were named most often in the meeting notes, and fifth place was a photo finish between Sagar, Katherine and Francesco.</p>
+    <div class="rows" id="voices" style="margin-top:28px"></div>
+    <div class="note"><b>Disqualified:</b> Alex was named 310 times, which is what happens when you run the meetings. <b>Most-played track:</b> "Let's take it to Discord," with 112 mentions.</div>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="in">
+    <h2>From kickoff to a published guide in eight months</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="in">
+    <h2>We merged 16 PRs, and 6 of them landed in September</h2>
+    <div class="grid3">
+      <div class="stat"><div class="big">16</div><p>PRs merged into the working group repo in 2026</p></div>
+      <div class="stat"><div class="big">22</div><p>issues opened in the working group repo</p></div>
+      <div class="stat"><div class="big">6</div><p>people authored the merged PRs</p></div>
+    </div>
+    <div class="prs" id="prs" role="img" aria-label="PRs merged per month in 2026 in the working group repo, peaking at 6 in September"></div>
+    <div class="axis" id="prsx" style="gap:10px"></div>
+    <p style="margin-top:24px">On the shelf by December: the <b>Agentic AI Security Best Practices Guide</b> (v0.1, published and open to contributions), the <b>threat modeling gap analysis</b> draft, three drafted <b>design patterns</b> for approval checkpoints, attested isolated runtimes and kill switches, and a monthly report to the Technical Committee every month since June.</p>
+  </div>
+</section>
+
+<section class="band teal">
+  <div class="in">
+    <h2>17 meetings ended with News You Can Use</h2>
+    <p class="lede">A few of the headlines that made the segment.</p>
+    <ul class="news" id="news"></ul>
+  </div>
+</section>
+
+<section class="band red">
+  <div class="in">
+    <h2>AI notetakers tried to join our calls 130 times</h2>
+    <p class="lede">Six of them wore lookalike letters to pass as a familiar name, which is a very on-brand plot twist for a security working group.</p>
+    <div class="bots" aria-hidden="true"><div class="bot"></div><div class="bot"></div><div class="bot x"></div><div class="bot"></div><div class="bot x"></div><div class="bot"></div></div>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="in">
+    <p class="kicker" style="color:var(--yellow)">Dad joke of the year</p>
+    <div class="big joke">See you next year.</div>
+    <p>Told with pride at the last meetings of 2026. The next primary meeting is Tuesday 2027-01-05 at 10:00 AM PT, and the <a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/91539659750">join link</a> stays the same.</p>
+  </div>
+</section>
+
+<section class="band navy" style="padding-top:0">
+  <div class="in">
+    <h2>Share cards</h2>
+    <p>Seven story cards sized 1080 by 1350 for Discord and socials.</p>
+    <div class="deck" id="deck" tabindex="0" aria-label="Share cards"></div>
+    <div class="ctl"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+  </div>
+</section>
+
+<footer class="band navy" style="padding-top:0">
+  <div class="in small">
+    <p><b>How we counted.</b> Calls, hours and attendance come from LFX records for the working group's 2026 calls: the primary meeting, the APAC session, and the best practices and checklist workstream calls. AI notetakers and dial-in lines are left out of the people count, two one-minute sessions are dropped, and a 2026-09-15 session that LFX shows running 413 minutes counts as its scheduled hour. Topic and name mentions come from the 26 sets of meeting notes in this repository. PR and issue counts come from aaif/wg-security-and-privacy for 2026.</p>
+  </div>
+</footer>
+
+<div id="tip" hidden></div>
+
+<script>
+{
+const calls=[["Primary meetings",23],["Best practices calls",20],["Checklist calls",18],["APAC sessions",6]];
+const att=[["2026-02-17",28],["2026-03-03",27],["2026-03-17",31],["2026-03-31",28],["2026-04-14",34],["2026-04-28",27],["2026-05-12",28],["2026-05-26",29],["2026-06-09",28],["2026-06-23",25],["2026-07-07",34],["2026-07-21",21],["2026-08-04",18],["2026-08-18",15],["2026-09-01",19],["2026-09-15",18],["2026-09-29",16],["2026-10-13",17],["2026-10-27",16],["2026-11-10",20],["2026-11-24",16],["2026-12-08",15],["2026-12-22",18]];
+const genres=[["Taxonomy",136],["Best practices",107],["Identity",88],["Threat modeling",83],["MCP",78],["Review checklist",75],["Design patterns",70],["Attestation",58]];
+const voices=[["Matthew",148],["Govindaraj",136],["Fernando",108],["Junjie",96],["Sagar",39],["Katherine",38],["Francesco",38]];
+const steps=[["Feb 17","Kickoff: an orientation on AAIF governance and a first brainstorm of security and privacy problems in agentic AI."],["Mar 3","Alex is introduced as the elected chair, and work on a shared taxonomy begins."],["Mar 31","The group adopts its mission statement."],["Apr 14","Scope, five deliverables and the charter are approved unanimously."],["May 26","The charter is officially approved, and Junjie takes the lead on Taxonomy / Landscape."],["Jun 23","The repositories go public, and GitHub becomes the system of record."],["Aug 4","Past meetings become public by default."],["Sep 29","The group agrees to trial an APAC session."],["Sep 30","The Best Practices Guide merges in PR #9, and the first design pattern drafts land for approval checkpoints, attested runtime isolation and kill switches."],["Oct 6","The first APAC session meets."],["Nov 10","PR #45 proposes control surfaces for agent harnesses."],["Dec 22","Talk and workshop slots are booked for AgentCon and MCPCon San Francisco in April."]];
+const prs=[["Jan",0],["Feb",0],["Mar",0],["Apr",0],["May",1],["Jun",1],["Jul",1],["Aug",2],["Sep",6],["Oct",1],["Nov",3],["Dec",1]];
+const news=[["June","Microsoft's Agent Governance Toolkit and a Snyk study of MCP adoption"],["July","MCP attestations against rug-pull attacks"],["August","The OWASP Agentic Top 10 update"],["September","NVIDIA acquiring Hugging Face"],["September","ETSI TC SAI's new work item on AI agent cybersecurity"],["September","Goose 2.0 moving to TypeScript"],["November","The Fireworks AI breach"],["November","The Artex autonomous attack framework"],["November","Models baked directly into silicon"],["December","Isogeny-based post-quantum cryptography"],["December","AWS declaring the old security playbook dead"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows=(a,max)=>a.map(([k,v])=>`<div class="row"><b>${esc(k)}</b><div class="bar" style="width:${(v/max*100).toFixed(1)}%">${v}</div></div>`).join("");
+document.getElementById("calls").innerHTML=rows(calls,23);
+document.getElementById("genres").innerHTML=rows(genres,136);
+document.getElementById("voices").innerHTML=rows(voices,148);
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+document.getElementById("att").innerHTML=att.map(([d,n])=>`<div class="col" tabindex="0" data-tip="${fmt(d)}: ${n} people" style="height:${(n/36*100).toFixed(1)}%">${n===34?"<i>34</i>":""}</div>`).join("");
+document.getElementById("attx").innerHTML=att.map(([d],i)=>{const m=fmt(d).split(" ")[0];const prev=i?fmt(att[i-1][0]).split(" ")[0]:"";return `<span>${m===prev?"":m}</span>`}).join("");
+document.getElementById("attt").innerHTML="<tr><th>Date</th><th>People</th></tr>"+att.map(([d,n])=>`<tr><td>${d}</td><td>${n}</td></tr>`).join("");
+document.getElementById("steps").innerHTML=steps.map(([t,s])=>`<li><time>${esc(t)}</time><span>${esc(s)}</span></li>`).join("");
+document.getElementById("prs").innerHTML=prs.map(([m,n])=>`<div class="prcol" tabindex="0" data-tip="${m}: ${n} PR${n===1?"":"s"} merged">${n?`<i>${n}</i>`:""}<div class="stack" style="flex:0 0 ${(n/6*88).toFixed(1)}%">${n?`<div style="flex:1;background:#3b4fd8"></div>`:""}</div></div>`).join("");
+document.getElementById("prsx").innerHTML=prs.map(([m])=>`<span>${m}</span>`).join("");
+document.getElementById("news").innerHTML=news.map(([m,s])=>`<li><b>${esc(m)}</b>${esc(s)}</li>`).join("");
+const cards=[["1-cover","Cover"],["2-calls","67 calls"],["3-people","189 people"],["4-genres","Top genres"],["5-shipped","What we shipped"],["6-notetakers","Security plot twist"],["7-dad-joke","Dad joke of the year"]];
+const deck=document.getElementById("deck");
+deck.innerHTML=cards.map(([f,c])=>`<figure><img src="cards/${f}.png" alt="${esc(c)} share card" width="1080" height="1350" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const step=dir=>{const w=deck.querySelector("figure").getBoundingClientRect().width+16;deck.scrollBy({left:dir*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+deck.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+const tip=document.getElementById("tip");
+const show=el=>{tip.textContent=el.dataset.tip;tip.hidden=false;const r=el.getBoundingClientRect();const tw=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-10)+"px"};
+const hide=()=>{tip.hidden=true};
+for(const el of document.querySelectorAll("[data-tip]")){el.addEventListener("pointerenter",()=>show(el));el.addEventListener("pointerleave",hide);el.addEventListener("focus",()=>show(el));el.addEventListener("blur",hide)}
+addEventListener("scroll",hide,{passive:true});
+}
+</script>
