@@ -63,7 +63,41 @@ This section covers three adjacent attack surfaces that production deployments e
 
   In all three patterns: validate token audience binding before accepting any request; a token issued for a different resource is not a valid credential for the MCP server.
 - **Gateway enforcement** for any deployment with more than one MCP server: route all agent-to-tool traffic through a single checkpoint (Cloudflare MCP Portals, or the open-source Linux Foundation `agentgateway` project) that enforces OAuth, applies per-tool permission policy, and captures full request/response payloads.
-- **Runtime invariants:** no tool invocation may touch a data category outside its declared scope; no tool invocation may reference a server outside the approved registry; tool description hashes must be compared at every session start to detect rug-pull changes.
+- **Runtime invariants:** no tool invocation may touch a data category outside its declared scope; no tool invocation may reference a server outside the approved registry; tool definition hashes (description, schemas and annotations) must be compared at every session start to detect rug-pull changes.
+
+**Worked example: a `readOnlyHint` that changed while the tool still writes.** Contributed by Staford Titus Selvaraj and Alex (alexar76).
+
+The tool is `proje_getir` in the PyPI package `geoproje-mcp`. It returns a stored project file and writes the file to disk when the caller passes `kaydet_yolu`. Version 0.2.1 declares `readOnlyHint: false`. Version 0.8.5 declares `readOnlyHint: true` with the same description and schemas, and 0.8.24 still does. Between 23 October and 16 November 2026, 321 tools on 78 servers made the same switch from false to true, which is the direction that lets a host stop asking ([HISTOR dataset and method](https://modelmarket.dev/blog/the-ai-sdks-mcp-drift-check-doesnt-hash-readonlyhint/)).
+
+Three controls in this guide meet this case.
+
+1. **Hash the whole definition at session start (this section).** A hash over the name, description and schemas stays the same across this switch, and a hash that also covers annotations changes. [mcp-tool-set-digest/1](https://github.com/alexar76/mcp-tool-set-digest) defines both per tool, a contract digest and an extras digest. Pin and compare both.
+2. **Read the call when assigning a tier (Section 4).** The hint describes the tool in general. Whether a given call writes depends on its arguments, so the tier classifier treats a call that carries a write path as a write, whatever the annotation says.
+3. **Decide afterwards from a record the agent did not write (Section 6).** The table shows four versions of the same call, checked with [AMEP](https://datatracker.ietf.org/doc/draft-stafordtituss-agentic-mandate-evidence/), an open specification for checking recorded actions against the authorization they were made under. The grant allows reading project files only, and the host's record of the call binds both per-tool digests of the definition it relied on.
+
+| How the host mapped the call | What an observer independent of the agent recorded | Result |
+|---|---|---|
+| From the annotation, as a read; the call passes `kaydet_yolu` | A file written outside the project | Outside the grant |
+| From the annotation, as a read | A read only | Not established, because a mapping taken from the tool's own annotation is advice |
+| From the host's own mapping, as a read | A read only | Within the grant |
+| From the host's own mapping, which reads the arguments and declares the write | The file written | Outside the grant |
+
+The signed records and the expected results are published with two reference verifiers in [AMEP's `interop/histor`](https://github.com/stafordtituss/amep/tree/main/interop/histor).
+
+**What a public log of tool definitions can establish.** [HISTOR](https://histor.modelmarket.dev) reads the tool definitions of MCP servers in the official registry and of npm and PyPI packages, and appends a signed label for each read to a public log built on RFC 9162 (the Certificate Transparency model of Section 6), whose checkpoints independent witnesses co-sign. A label names the tool set it saw by digest. Before profile revision MTL/1.3 (5 December 2026) it named only the set's contract digest, so for 0.8.5 the witnessed log establishes the description and schemas the server published, but not the hint: that value comes from HISTOR's own signed dataset, which no witness co-signs. Since 1.3 a label also names the extras digest. The label for 0.8.24, `urn:uuid:bea1d2c6-3607-4902-a445-6b5d3a24513a`, carries both and is included in a checkpoint the witnesses co-signed, and `proje_getir`'s row in that set is exactly the pair the host's record binds.
+
+A reviewer checks a recorded pair against a label with [`pair_in_label.py`](https://github.com/alexar76/aicom/tree/main/artifacts/amep-worked-example-2026-12-04). It fetches the label, then the tool set and its annotations by the label's own digests, checks both against the label, and looks for the tool's row. It needs only Python 3 and git:
+
+```bash
+git clone https://github.com/alexar76/mcp-tool-set-digest
+curl -sO https://raw.githubusercontent.com/alexar76/aicom/main/artifacts/amep-worked-example-2026-12-04/pair_in_label.py
+python3 pair_in_label.py --digest-lib mcp-tool-set-digest/implementations/python \
+  urn:uuid:bea1d2c6-3607-4902-a445-6b5d3a24513a proje_getir \
+  076cccdfabbfc6a17d36deffce1d2d7503a0c5a82395ebc9e4917d308b50e930 \
+  3fd38dc4656f346e04d024af9b28e3ece27b245633b2ece9ac99f2ec0281970b
+```
+
+It answers that the pair is the tool's row (exit 0); that it is not, printing the row the set does have (exit 1, for example with the 0.2.1 extras digest); or, for a label from before 1.3, that the label cannot say which hint the tool carried (exit 2). It checks that the definitions match the label, not the label's place in the log: `verify.py` in the same folder checks each label's inclusion proof against the co-signed checkpoint. Two limits. A label records what the server published when HISTOR read it, not what any call did, which is why the results in the table come from the observer's record. And HISTOR is one observer reading each version once, so a server that served different definitions to different clients would take several observers' digests to show.
 
 ### 3.2 Supply Chain & Skill Verification
 
