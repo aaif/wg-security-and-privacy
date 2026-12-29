@@ -72,6 +72,7 @@ All meeting recordings and AI summaries can be found at [app.lfx.dev](https://ap
 | [`charter/`](charter/) | Working group charter and governance documents |
 | [`deliverables/`](deliverables/) | Published deliverables produced by the working group |
 | [`meeting-notes/`](meeting-notes/) | Meeting notes, agendas, and summaries |
+| [`wrapped-2026/`](wrapped-2026/) | The working group's 2026 year-in-review page and share cards |
 
 ## Communication
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap');</style>
+<rect width="1080" height="1350" fill="#0e1325"/>
+<circle cx="980" cy="1250" r="340" fill="#aa4e1e"/><text x="80" y="220" font-family="Instrument Sans" font-weight="500" font-size="60" fill="#ff702d" text-anchor="start" opacity="1" letter-spacing="-0.01em">Dad joke of the year</text><text x="80" y="390" font-family="Instrument Sans" font-weight="700" font-size="140" fill="#ffffff" text-anchor="start" opacity="1" letter-spacing="-0.01em">See you</text><text x="80" y="540" font-family="Instrument Sans" font-weight="700" font-size="140" fill="#ffffff" text-anchor="start" opacity="1" letter-spacing="-0.01em">next year.</text><text x="80" y="640" font-family="Instrument Sans" font-weight="500" font-size="46" fill="#ffffff" text-anchor="start" opacity="0.9" letter-spacing="-0.01em">Told with pride at the last meetings of 2026.</text><text x="80" y="720" font-family="Instrument Sans" font-weight="600" font-size="46" fill="#dbd8eb" text-anchor="start" opacity="1" letter-spacing="-0.01em">Next meeting: 2027-01-05</text><g transform="translate(560 960) scale(0.8)">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebf7"/><stop offset="1" stop-color="#8f9bbd"/></linearGradient>
+    <linearGradient id="boxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a4d"/><stop offset="1" stop-color="#d65d26"/></linearGradient>
+    <clipPath id="bodyclip"><rect x="-210" y="-40" width="420" height="330" rx="46"/></clipPath>
+  </defs>
+  <ellipse cx="30" cy="318" rx="250" ry="34" fill="#000" opacity=".22"/>
+  <path d="M-130 -40 V-130 A130 130 0 0 1 130 -130 V-40" fill="none" stroke="url(#metal)" stroke-width="56" stroke-linecap="round"/>
+  <path d="M-150 -60 V-130 A150 150 0 0 1 -60 -268" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+  <rect x="-210" y="-40" width="420" height="330" rx="46" fill="url(#boxg)"/>
+  <g clip-path="url(#bodyclip)">
+    <rect x="120" y="-40" width="120" height="340" fill="#8a3e17" opacity=".45"/>
+    <rect x="-210" y="236" width="420" height="60" fill="#8a3e17" opacity=".3"/>
+    <rect x="-38" y="-40" width="76" height="340" fill="#dbd8eb"/>
+    <rect x="-210" y="88" width="420" height="72" fill="#dbd8eb"/>
+    <rect x="18" y="-40" width="20" height="340" fill="#9b93ad"/>
+    <rect x="-210" y="140" width="420" height="20" fill="#9b93ad"/>
+  </g>
+  <rect x="-206" y="-36" width="412" height="322" rx="42" fill="none" stroke="#ffb896" stroke-width="6" stroke-opacity=".7"/>
+  <path d="M0 -40 C-70 -120 -150 -90 -120 -40 C-100 -10 -40 -20 0 -40 Z" fill="#dbd8eb"/>
+  <path d="M0 -40 C70 -120 150 -90 120 -40 C100 -10 40 -20 0 -40 Z" fill="#cccae0"/>
+  <circle cx="0" cy="-40" r="26" fill="#9b93ad"/>
+  <circle cx="0" cy="118" r="30" fill="#0e1325"/>
+  <path d="M-16 128 L-24 192 H24 L16 128 Z" fill="#0e1325"/>
+  <path d="M150 -10 L232 40" stroke="#e6ebf7" stroke-width="5"/>
+  <g transform="rotate(14 262 92)">
+    <rect x="200" y="40" width="130" height="96" rx="14" fill="#dbd8eb"/>
+    <rect x="200" y="112" width="130" height="24" rx="0" fill="#cccae0"/>
+    <circle cx="222" cy="62" r="9" fill="#0e1325"/>
+    <text x="268" y="106" text-anchor="middle" font-family="Instrument Sans" font-weight="700" font-size="40" fill="#0e1325">2026</text>
+  </g>
+</g>
+<text x="80" y="1280" font-family="Instrument Sans" font-weight="600" font-size="30" fill="#ffffff" opacity=".8">AAIF Security &amp; Privacy WG · 2026 Wrapped</text>
+</svg>
