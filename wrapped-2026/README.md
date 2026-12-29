@@ -8,7 +8,7 @@ Open [`index.html`](index.html) in a browser for the full page. The share cards 
 |---|---|---|
 | ![Cover](cards/1-cover.png) | ![Calls](cards/2-calls.png) | ![People](cards/3-people.png) |
 | ![Top topics](cards/4-genres.png) | ![What we shipped](cards/5-shipped.png) | ![Notetaker bots](cards/6-notetakers.png) |
-| ![Dad joke of the year](cards/7-dad-joke.png) | | |
+| ![Number one dad joke](cards/7-top-dad-joke.png) | ![Dad joke of the year](cards/8-dad-joke.png) | |
 
 ## How we counted
 

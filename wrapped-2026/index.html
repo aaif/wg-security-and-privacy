@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security & Privacy 2026 Wrapped</title>
-<meta name="claude:search" content="A year-in-review page for a security and privacy working group, styled like a music app's annual recap. Readers scroll through bold colour bands with headline stats on calls, attendance, top topics, most-mentioned contributors, shipped work, milestones and news, then flip through a deck of shareable story cards. Also called a wrapped, year in review or annual recap.">
+<meta name="claude:search" content="A year-in-review page for a security and privacy working group, styled like a music app's annual recap. Readers scroll through bold colour bands with headline stats on calls, attendance, top topics, most-mentioned contributors, shipped work, milestones, news and the best dad jokes, then flip through a deck of shareable story cards. Also called a wrapped, year in review or annual recap.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#0e1325;--coral:#ff702d;--coral-d:#d65d26;--coral-l:#ffa073;--peach:#ffe2d5;--lilac:#dbd8eb;--white:#fff}
+:root{color-scheme:dark;--ink:#0e1325;--coral:#ff702d;--coral-d:#d65d26;--coral-l:#ffa073;--peach:#ffe2d5;--lilac:#dbd8eb;--lilac-l:#f0eff6;--white:#fff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--white);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -70,6 +70,14 @@ a{color:inherit}
 .bot::before,.bot::after{content:"";position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:var(--peach)}
 .bot::before{left:16px}.bot::after{right:16px}
 .bot.x{opacity:.45}
+.jokes{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:j}
+.jokes li{background:var(--lilac-l);border-radius:16px;padding:20px 22px 18px 76px;position:relative;counter-increment:j}
+.jokes li::before{content:counter(j);position:absolute;left:24px;top:16px;font:600 40px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em;color:var(--coral-d)}
+.jokes .set{font-size:17px}
+.jokes .punch{display:block;font-size:21px;font-weight:600;margin-top:6px}
+.jokes .by{font-size:14px;margin:10px 0 0;opacity:.75}
+.gags{list-style:none;padding:0;margin:28px 0 0;columns:2 22em;column-gap:32px}
+.gags li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(14,19,37,.2)}
 .joke{font-size:clamp(56px,11vw,150px)}
 .joke+p{font-size:20px}
 .deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px;outline-offset:4px}
@@ -84,7 +92,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .tw{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:4px 14px 4px 0;text-align:left}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 footer{font-size:14px}
-@media(max-width:820px){.hero .in,.two,.grid3{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{max-height:340px}}
+@media(max-width:820px){.hero .in,.two,.grid3,.jokes{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{max-height:340px}}
 @media(max-width:520px){.axis span:nth-child(even){visibility:hidden}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -209,6 +217,18 @@ footer{font-size:14px}
   </div>
 </section>
 
+<section class="band white">
+  <div class="in">
+    <p class="kicker">The dad joke charts</p>
+    <h2>Matthew told six of the year's eight best dad jokes</h2>
+    <p class="lede">Closing on a dad joke became a tradition, and people noticed when one went missing. "That joke from you, Alex. We're missing that," Govindaraj said on Oct 27, and Alex admitted that Matthew often sends him material by DM.</p>
+    <ol class="jokes" id="jokes"></ol>
+    <h3 style="margin:40px 0 0;font-size:24px;font-weight:600">Running gags</h3>
+    <ul class="gags" id="gags"></ul>
+    <p class="small" style="margin-top:20px">Taken from the meeting transcripts and chats that still exist, which run from July to December. The earlier transcripts have expired, so the spring's jokes are lost to history. Quotes are lightly trimmed.</p>
+  </div>
+</section>
+
 <section class="band ink">
   <div class="in">
     <p class="kicker" style="color:var(--coral)">Dad joke of the year</p>
@@ -220,7 +240,7 @@ footer{font-size:14px}
 <section class="band ink" style="padding-top:0">
   <div class="in">
     <h2>Share cards</h2>
-    <p>Seven story cards sized 1080 by 1350 for Discord and socials.</p>
+    <p>Eight story cards sized 1080 by 1350 for Discord and socials.</p>
     <div class="deck" id="deck" tabindex="0" aria-label="Share cards"></div>
     <div class="ctl"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
   </div>
@@ -244,6 +264,23 @@ const steps=[["Feb 17","Kickoff: an orientation on AAIF governance and a first b
 const prs=[["Jan",0],["Feb",0],["Mar",0],["Apr",0],["May",1],["Jun",1],["Jul",1],["Aug",2],["Sep",6],["Oct",1],["Nov",3],["Dec",1]];
 const news=[["June","Microsoft's Agent Governance Toolkit and a Snyk study of MCP adoption"],["July","MCP attestations against rug-pull attacks"],["August","The OWASP Agentic Top 10 update"],["September","NVIDIA acquiring Hugging Face"],["September","ETSI TC SAI's new work item on AI agent cybersecurity"],["September","Goose 2.0 moving to TypeScript"],["November","The Fireworks AI breach"],["November","The Artex autonomous attack framework"],["November","Models baked directly into silicon"],["December","Isogeny-based post-quantum cryptography"],["December","AWS declaring the old security playbook dead"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jokes=[
+["Why is it that getting eight bee stings is deadly, but the ninth one doesn't hurt?","Because it's benign.","Matthew Khouzam · Aug 18, right after Govindaraj asked, \"So no dad joke today, Alex?\""],
+["When does a joke become a dad joke?","When it becomes apparent.","Alex Khimich · Oct 27, rescuing a chair who was out of material"],
+["\"I lost 25% of my roof last night.\" \"Your whole roof?\"","\"The R.\"","Matthew Khouzam, with Nick Fujita as the straight man · Nov 16, APAC session"],
+["If you're about to fist-bump your kids, open your hand real fast and do this.","It's called a turkey.","Matthew Khouzam · Nov 24, reviewed by Erin Farr: \"Ugh.\""],
+["\"It's like 36 outside.\" \"For all the American friends, it's a one to one translation between freedom and science.\"","Bring a sweater.","Matthew Khouzam · Jul 7, on a Celsius heat wave"],
+["Spelling out the payments company Adyen for a colleague in Tokyo:","\"Add yen. So, it's when your Japanese bank account is empty.\"","Matthew Khouzam · Nov 16, APAC session"],
+["\"I'm bored.\"","\"Hi bored, I'm Dad.\"","Alex Frazer · Oct 27, his go-to reply at home"],
+["Govind and I were apparently separated at birth.","We complete each other's sandwiches.","Matthew Khouzam · Nov 30, APAC session"]];
+const gags=[
+["Security is the S in MCP.","The original joke grew into the S in IoT, the S in cloud and the S in win32 on Nov 16."],
+["Pi is exactly equal to 3.","Matthew said it all day on Nov 30, and his defence held: \"That's the model's fault. That's not a Matthew problem.\""],
+["Matthew's Zoom name.","It changed every meeting, from Running with Scissors to Privately at 127001, It worked on the first try, Clever line here and Now with soup!"],
+["Yes, prompt injection.","Alex's reply on Nov 10 when Matthew asked the AI notetakers to record that Fernando is awesome."],
+["Always merge on Friday afternoon.","\"That way, you're always safe,\" Matthew advised on Nov 24."]];
+document.getElementById("jokes").innerHTML=jokes.map(([a,b,c])=>`<li><span class="set">${esc(a)}</span><span class="punch">${esc(b)}</span><p class="by">${esc(c)}</p></li>`).join("");
+document.getElementById("gags").innerHTML=gags.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("");
 const rows=(a,max)=>a.map(([k,v])=>`<div class="row"><b>${esc(k)}</b><div class="bar" style="width:${(v/max*100).toFixed(1)}%">${v}</div></div>`).join("");
 document.getElementById("calls").innerHTML=rows(calls,23);
 document.getElementById("genres").innerHTML=rows(genres,136);
@@ -256,7 +293,7 @@ document.getElementById("steps").innerHTML=steps.map(([t,s])=>`<li><time>${esc(t
 document.getElementById("prs").innerHTML=prs.map(([m,n])=>`<div class="prcol" tabindex="0" data-tip="${m}: ${n} PR${n===1?"":"s"} merged">${n?`<i>${n}</i>`:""}<div class="stack" style="flex:0 0 ${(n/6*88).toFixed(1)}%">${n?`<div style="flex:1;background:var(--coral-d)"></div>`:""}</div></div>`).join("");
 document.getElementById("prsx").innerHTML=prs.map(([m])=>`<span>${m}</span>`).join("");
 document.getElementById("news").innerHTML=news.map(([m,s])=>`<li><b>${esc(m)}</b>${esc(s)}</li>`).join("");
-const cards=[["1-cover","Cover"],["2-calls","67 calls"],["3-people","189 people"],["4-genres","Top genres"],["5-shipped","What we shipped"],["6-notetakers","Security plot twist"],["7-dad-joke","Dad joke of the year"]];
+const cards=[["1-cover","Cover"],["2-calls","67 calls"],["3-people","189 people"],["4-genres","Top genres"],["5-shipped","What we shipped"],["6-notetakers","Security plot twist"],["7-top-dad-joke","Number one dad joke"],["8-dad-joke","Dad joke of the year"]];
 const deck=document.getElementById("deck");
 deck.innerHTML=cards.map(([f,c])=>`<figure><img src="cards/${f}.png" alt="${esc(c)} share card" width="1080" height="1350" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
 const step=dir=>{const w=deck.querySelector("figure").getBoundingClientRect().width+16;deck.scrollBy({left:dir*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
