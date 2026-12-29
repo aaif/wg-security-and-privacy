@@ -6,13 +6,13 @@
 <meta name="claude:search" content="A year-in-review page for a security and privacy working group, styled like a music app's annual recap. Readers scroll through bold colour bands with headline stats on calls, attendance, top topics, most-mentioned contributors, shipped work, milestones and news, then flip through a deck of shareable story cards. Also called a wrapped, year in review or annual recap.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--navy:#0b1433;--blue:#3b4fd8;--teal:#4fc1c6;--yellow:#f7e463;--red:#e8452c;--white:#fff;--stone:#f0ece4}
+:root{color-scheme:dark;--ink:#0e1325;--coral:#ff702d;--coral-d:#d65d26;--coral-l:#ffa073;--peach:#ffe2d5;--lilac:#dbd8eb;--white:#fff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--navy);color:var(--white);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+body{margin:0;background:var(--ink);color:var(--white);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0}
 h1{font-size:clamp(44px,8vw,96px)}
 h2{font-size:clamp(32px,5vw,52px);max-width:18ch}
 p{margin:.6em 0;max-width:62ch}
@@ -21,18 +21,18 @@ a{color:inherit}
 .in{max-width:1240px;margin:0 auto}
 .lede{font-size:clamp(17px,2vw,20px)}
 .small{font-size:14px;opacity:.85}
-.navy{background:var(--navy);color:var(--white)}
-.blue{background:var(--blue);color:var(--white)}
-.teal{background:var(--teal);color:var(--navy)}
-.yellow{background:var(--yellow);color:var(--navy)}
-.white{background:var(--white);color:var(--navy)}
-.red{background:var(--red);color:var(--navy)}
+.ink{background:var(--ink);color:var(--white)}
+.lilac{background:var(--lilac);color:var(--ink)}
+.coral{background:var(--coral);color:var(--ink)}
+.peach{background:var(--peach);color:var(--ink)}
+.white{background:var(--white);color:var(--ink)}
+.fire{background:linear-gradient(110deg,var(--coral-d),var(--coral) 55%,var(--coral-l));color:var(--ink)}
 .hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1 span{color:var(--yellow);display:block}
+.hero h1 span{color:var(--coral);display:block}
 .kicker{font-size:18px;font-weight:600;margin:0 0 14px}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.fig .big{font-size:clamp(36px,5vw,60px);color:var(--yellow)}
+.fig .big{font-size:clamp(36px,5vw,60px);color:var(--coral)}
 .fig div:last-child{font-size:15px}
 .hero svg{width:100%;height:auto;max-height:62vh}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:32px}
@@ -40,21 +40,20 @@ a{color:inherit}
 .row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center}
 .row b{font-weight:600}
 .bar{height:34px;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:600;font-size:15px;min-width:2.6em}
-.blue .bar{background:var(--yellow);color:var(--navy)}
-.teal .bar,.yellow .bar{background:var(--navy);color:var(--white)}
-.cols{display:flex;align-items:flex-end;gap:2px;height:260px;border-bottom:1px solid rgba(255,255,255,.5);position:relative}
-.col{flex:1;background:var(--yellow);border-radius:4px 4px 0 0;position:relative;cursor:default;outline-offset:2px}
-.col:hover,.col:focus{background:#fff}
+.bar{background:var(--ink);color:var(--white)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:260px;border-bottom:1px solid rgba(14,19,37,.5);position:relative}
+.col{flex:1;background:var(--ink);border-radius:4px 4px 0 0;position:relative;cursor:default;outline-offset:2px}
+.col:hover,.col:focus{background:var(--coral-d)}
 .col i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:600;font-size:14px}
 .axis{display:flex;gap:2px;font-size:13px;margin-top:6px}
 .axis span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
 .chip{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;margin:4px 6px 0 0;font-size:15px}
-.note{margin-top:20px;padding:16px 20px;border-radius:12px;background:rgba(11,20,51,.08)}
+.note{margin-top:20px;padding:16px 20px;border-radius:12px;background:rgba(14,19,37,.07)}
 .steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:0}
 .steps li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
-.steps time{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;color:var(--teal);font-size:18px}
+.steps time{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:700;color:var(--coral);font-size:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
-.stat .big{font-size:clamp(48px,7vw,88px);color:var(--red)}
+.stat .big{font-size:clamp(48px,7vw,88px);color:var(--coral-d)}
 .stack{display:flex;flex-direction:column-reverse;gap:2px;flex:1}
 .stack div{border-radius:2px}
 .stack div:last-child{border-radius:4px 4px 2px 2px}
@@ -64,11 +63,11 @@ a{color:inherit}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:10px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
 .news{columns:2 22em;column-gap:32px;margin-top:28px;padding:0;list-style:none}
-.news li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(11,20,51,.25)}
+.news li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(14,19,37,.25)}
 .news b{display:block;font-size:14px}
 .bots{display:flex;gap:clamp(10px,3vw,28px);margin-top:28px;flex-wrap:wrap}
-.bot{width:72px;height:72px;border-radius:20px;background:var(--navy);position:relative}
-.bot::before,.bot::after{content:"";position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:var(--yellow)}
+.bot{width:72px;height:72px;border-radius:20px;background:var(--ink);position:relative}
+.bot::before,.bot::after{content:"";position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:var(--peach)}
 .bot::before{left:16px}.bot::after{right:16px}
 .bot.x{opacity:.45}
 .joke{font-size:clamp(56px,11vw,150px)}
@@ -78,19 +77,19 @@ a{color:inherit}
 .deck img{width:100%;height:auto;border-radius:16px;display:block}
 .deck figcaption{font-size:14px;margin-top:8px}
 .ctl{display:flex;gap:10px;margin-top:14px}
-button{font:600 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--white);background:transparent;color:var(--white);cursor:pointer}
-button:hover{background:var(--white);color:var(--navy)}
-button:focus-visible,.col:focus-visible,.prcol:focus-visible,.deck:focus-visible{outline:3px solid var(--yellow)}
+button{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--white);background:transparent;color:var(--white);cursor:pointer}
+button:hover{background:var(--white);color:var(--ink)}
+button:focus-visible,.col:focus-visible,.prcol:focus-visible,.deck:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .tw{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{padding:4px 14px 4px 0;text-align:left}
-#tip{position:fixed;z-index:9;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 footer{font-size:14px}
 @media(max-width:820px){.hero .in,.two,.grid3{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{max-height:340px}}
 @media(max-width:520px){.axis span:nth-child(even){visibility:hidden}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
-<section class="band navy hero">
+<section class="band ink hero">
   <div class="in">
     <div>
       <p class="kicker">Agentic AI Foundation · Security &amp; Privacy Working Group</p>
@@ -103,44 +102,44 @@ footer{font-size:14px}
         <div class="fig"><div class="big">89</div><div>organizations</div></div>
       </div>
     </div>
-    <svg viewBox="-300 -330 620 700" role="img" aria-label="A padlock wrapped like a present, with a yellow ribbon, a bow and a 2026 gift tag">
+    <svg viewBox="-300 -330 620 700" role="img" aria-label="A padlock wrapped like a present, with a lilac ribbon, a bow and a 2026 gift tag">
       <defs>
         <linearGradient id="hg-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebf7"/><stop offset="1" stop-color="#8f9bbd"/></linearGradient>
-        <linearGradient id="hg-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f25a40"/><stop offset="1" stop-color="#d63b22"/></linearGradient>
+        <linearGradient id="hg-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a4d"/><stop offset="1" stop-color="#d65d26"/></linearGradient>
         <clipPath id="hg-clip"><rect x="-210" y="-40" width="420" height="330" rx="46"/></clipPath>
       </defs>
-      <circle cx="120" cy="-150" r="170" fill="#3b4fd8"/>
-      <circle cx="-230" cy="250" r="90" fill="#4fc1c6" opacity=".85"/>
+      <circle cx="120" cy="-150" r="170" fill="#aa4e1e"/>
+      <circle cx="-230" cy="250" r="90" fill="#dbd8eb" opacity=".85"/>
       <ellipse cx="30" cy="318" rx="250" ry="34" fill="#000" opacity=".25"/>
       <path d="M-130 -40 V-130 A130 130 0 0 1 130 -130 V-40" fill="none" stroke="url(#hg-metal)" stroke-width="56" stroke-linecap="round"/>
       <path d="M-150 -60 V-130 A150 150 0 0 1 -60 -268" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
       <rect x="-210" y="-40" width="420" height="330" rx="46" fill="url(#hg-box)"/>
       <g clip-path="url(#hg-clip)">
-        <rect x="120" y="-40" width="120" height="340" fill="#a9281a" opacity=".55"/>
-        <rect x="-210" y="236" width="420" height="60" fill="#a9281a" opacity=".35"/>
-        <rect x="-38" y="-40" width="76" height="340" fill="#f7e463"/>
-        <rect x="-210" y="88" width="420" height="72" fill="#f7e463"/>
-        <rect x="18" y="-40" width="20" height="340" fill="#d9c43f"/>
-        <rect x="-210" y="140" width="420" height="20" fill="#d9c43f"/>
+        <rect x="120" y="-40" width="120" height="340" fill="#8a3e17" opacity=".45"/>
+        <rect x="-210" y="236" width="420" height="60" fill="#8a3e17" opacity=".3"/>
+        <rect x="-38" y="-40" width="76" height="340" fill="#dbd8eb"/>
+        <rect x="-210" y="88" width="420" height="72" fill="#dbd8eb"/>
+        <rect x="18" y="-40" width="20" height="340" fill="#9b93ad"/>
+        <rect x="-210" y="140" width="420" height="20" fill="#9b93ad"/>
       </g>
-      <rect x="-206" y="-36" width="412" height="322" rx="42" fill="none" stroke="#ff8a70" stroke-width="6" stroke-opacity=".7"/>
-      <path d="M0 -40 C-70 -120 -150 -90 -120 -40 C-100 -10 -40 -20 0 -40 Z" fill="#f7e463"/>
-      <path d="M0 -40 C70 -120 150 -90 120 -40 C100 -10 40 -20 0 -40 Z" fill="#e3cd45"/>
-      <circle cx="0" cy="-40" r="26" fill="#d9c43f"/>
-      <circle cx="0" cy="118" r="30" fill="#0b1433"/>
-      <path d="M-16 128 L-24 192 H24 L16 128 Z" fill="#0b1433"/>
+      <rect x="-206" y="-36" width="412" height="322" rx="42" fill="none" stroke="#ffb896" stroke-width="6" stroke-opacity=".7"/>
+      <path d="M0 -40 C-70 -120 -150 -90 -120 -40 C-100 -10 -40 -20 0 -40 Z" fill="#dbd8eb"/>
+      <path d="M0 -40 C70 -120 150 -90 120 -40 C100 -10 40 -20 0 -40 Z" fill="#cccae0"/>
+      <circle cx="0" cy="-40" r="26" fill="#9b93ad"/>
+      <circle cx="0" cy="118" r="30" fill="#0e1325"/>
+      <path d="M-16 128 L-24 192 H24 L16 128 Z" fill="#0e1325"/>
       <path d="M150 -10 L232 40" stroke="#e6ebf7" stroke-width="5"/>
       <g transform="rotate(14 262 92)">
-        <rect x="200" y="40" width="130" height="96" rx="14" fill="#4fc1c6"/>
-        <rect x="200" y="112" width="130" height="24" fill="#3aa5aa"/>
-        <circle cx="222" cy="62" r="9" fill="#0b1433"/>
-        <text x="268" y="106" text-anchor="middle" font-family="Red Hat Display, system-ui, sans-serif" font-weight="800" font-size="40" fill="#0b1433">2026</text>
+        <rect x="200" y="40" width="130" height="96" rx="14" fill="#dbd8eb"/>
+        <rect x="200" y="112" width="130" height="24" fill="#cccae0"/>
+        <circle cx="222" cy="62" r="9" fill="#0e1325"/>
+        <text x="268" y="106" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-weight="700" font-size="40" fill="#0e1325">2026</text>
       </g>
     </svg>
   </div>
 </section>
 
-<section class="band blue">
+<section class="band lilac">
   <div class="in">
     <h2>We got on 67 calls, and attendance peaked at 34 twice</h2>
     <p class="lede">The primary meeting drew between 15 and 34 people, with peaks on 2026-04-14 for the charter vote and on 2026-07-07. The APAC session launched in October, and two workstreams met almost every week from August on.</p>
@@ -155,7 +154,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band teal">
+<section class="band coral">
   <div class="in">
     <h2>Taxonomy was on repeat all year</h2>
     <p class="lede">Taxonomy came up 136 times across the 26 sets of meeting notes, ahead of the Best Practices Guide and identity.</p>
@@ -164,7 +163,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band yellow">
+<section class="band peach">
   <div class="in">
     <h2>Four voices carried the notes</h2>
     <p class="lede">Matthew, Govindaraj, Fernando and Junjie were named most often in the meeting notes, and fifth place was a photo finish between Sagar, Katherine and Francesco.</p>
@@ -173,7 +172,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band navy">
+<section class="band ink">
   <div class="in">
     <h2>From kickoff to a published guide in eight months</h2>
     <ol class="steps" id="steps"></ol>
@@ -194,7 +193,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band teal">
+<section class="band lilac">
   <div class="in">
     <h2>17 meetings ended with News You Can Use</h2>
     <p class="lede">A few of the headlines that made the segment.</p>
@@ -202,7 +201,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band red">
+<section class="band fire">
   <div class="in">
     <h2>AI notetakers tried to join our calls 130 times</h2>
     <p class="lede">Six of them wore lookalike letters to pass as a familiar name, which is a very on-brand plot twist for a security working group.</p>
@@ -210,15 +209,15 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band navy">
+<section class="band ink">
   <div class="in">
-    <p class="kicker" style="color:var(--yellow)">Dad joke of the year</p>
+    <p class="kicker" style="color:var(--coral)">Dad joke of the year</p>
     <div class="big joke">See you next year.</div>
     <p>Told with pride at the last meetings of 2026. The next primary meeting is Tuesday 2027-01-05 at 10:00 AM PT, and the <a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/91539659750">join link</a> stays the same.</p>
   </div>
 </section>
 
-<section class="band navy" style="padding-top:0">
+<section class="band ink" style="padding-top:0">
   <div class="in">
     <h2>Share cards</h2>
     <p>Seven story cards sized 1080 by 1350 for Discord and socials.</p>
@@ -227,7 +226,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<footer class="band navy" style="padding-top:0">
+<footer class="band ink" style="padding-top:0">
   <div class="in small">
     <p><b>How we counted.</b> Calls, hours and attendance come from LFX records for the working group's 2026 calls: the primary meeting, the APAC session, and the best practices and checklist workstream calls. AI notetakers and dial-in lines are left out of the people count, two one-minute sessions are dropped, and a 2026-09-15 session that LFX shows running 413 minutes counts as its scheduled hour. Topic and name mentions come from the 26 sets of meeting notes in this repository. PR and issue counts come from aaif/wg-security-and-privacy for 2026.</p>
   </div>
@@ -254,7 +253,7 @@ document.getElementById("att").innerHTML=att.map(([d,n])=>`<div class="col" tabi
 document.getElementById("attx").innerHTML=att.map(([d],i)=>{const m=fmt(d).split(" ")[0];const prev=i?fmt(att[i-1][0]).split(" ")[0]:"";return `<span>${m===prev?"":m}</span>`}).join("");
 document.getElementById("attt").innerHTML="<tr><th>Date</th><th>People</th></tr>"+att.map(([d,n])=>`<tr><td>${d}</td><td>${n}</td></tr>`).join("");
 document.getElementById("steps").innerHTML=steps.map(([t,s])=>`<li><time>${esc(t)}</time><span>${esc(s)}</span></li>`).join("");
-document.getElementById("prs").innerHTML=prs.map(([m,n])=>`<div class="prcol" tabindex="0" data-tip="${m}: ${n} PR${n===1?"":"s"} merged">${n?`<i>${n}</i>`:""}<div class="stack" style="flex:0 0 ${(n/6*88).toFixed(1)}%">${n?`<div style="flex:1;background:#3b4fd8"></div>`:""}</div></div>`).join("");
+document.getElementById("prs").innerHTML=prs.map(([m,n])=>`<div class="prcol" tabindex="0" data-tip="${m}: ${n} PR${n===1?"":"s"} merged">${n?`<i>${n}</i>`:""}<div class="stack" style="flex:0 0 ${(n/6*88).toFixed(1)}%">${n?`<div style="flex:1;background:var(--coral-d)"></div>`:""}</div></div>`).join("");
 document.getElementById("prsx").innerHTML=prs.map(([m])=>`<span>${m}</span>`).join("");
 document.getElementById("news").innerHTML=news.map(([m,s])=>`<li><b>${esc(m)}</b>${esc(s)}</li>`).join("");
 const cards=[["1-cover","Cover"],["2-calls","67 calls"],["3-people","189 people"],["4-genres","Top genres"],["5-shipped","What we shipped"],["6-notetakers","Security plot twist"],["7-dad-joke","Dad joke of the year"]];
