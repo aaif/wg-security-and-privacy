@@ -229,6 +229,7 @@ Maturity: GA (production-ready), Beta (publicly released with caveats), Experime
 |---|---|---|---|---|---|
 | Secrets - dynamic | HashiCorp Vault Community | Open Source | GA | Free | BSL license; dynamic secrets, credential issuance |
 | Secrets - workload identity | AWS IRSA / GCP WIF / Azure Managed Identity | Managed | GA | Free | Cloud-native; no cost beyond platform |
+| Secrets - confidential computing attestation | [Early Attestation Vulnerability Database](https://muhammad-usama-sardar.github.io/#vulnerabilities) | Open Data | Beta | Free | Published CVEs, GHSAs and EUVDs in early (intra-handshake) attestation implementations; filters by vendor, root cause and paper |
 | Tool invocation - MCP static scan | Cisco MCP Scanner | Open Source | Beta | Free | Multi-engine; YARA + LLM-as-judge |
 | Tool invocation & skill scanning | Snyk Agent Scan | Open Source / Commercial | Beta | Free/Moderate | Scans MCP servers and skills; runtime constraint enforcement and logging; 90–100% recall on confirmed-malicious skills in vendor testing |
 | Tool invocation - MCP gateway | Cloudflare MCP Portals | Commercial | Beta | Moderate | Full audit trail; OAuth; tool-level permissions |
@@ -272,6 +273,11 @@ Maturity: GA (production-ready), Beta (publicly released with caveats), Experime
 | Meta, "Agents Rule of Two: A Practical Approach to AI Agent Security" (2025) | Vendor Research | Section 4 (capability containment) |
 | IBM Cost of a Data Breach Report 2025 | Analyst Report | Section 6 |
 | Obsidian Security, 2025 AI Agent Security Report | Vendor Report | Section 2 |
+| draft-intra-handshake-fail, "Early Attestation Ecosystem Considered Very Harmful" (IETF Internet-Draft, 2026) | Internet-Draft | Section 7 (confidential computing attestation) |
+| Sardar, Moustafa and Aura, "Identity Crisis in Confidential Computing: Formal Analysis of Attested TLS" (ACM ASIA CCS '26) | Peer-Reviewed Research | Section 7 (confidential computing attestation) |
+| Sardar, Dubeyko and Jacquet, "Intra-handshake.fail (CVE-2026-33697): High-severity CVE in Attested TLS" (ESORICS '26) | Peer-Reviewed Research | Section 7 (confidential computing attestation) |
+| Sardar and Bu, "EarlyAttestationBleed: Three Critical-severity Vulnerabilities of CVSS ≥ 9.0 in Confidential Computing" (2026) | Research Preprint | Section 7 (confidential computing attestation) |
+| Sardar and Bu, "EarlyAttestationTschüss (EAT): 8+ Critical-Severity Vulnerabilities of CVSS 9.1 Resulting in End of Life of Early Attestation" (2026) | Research Preprint | Section 7 (confidential computing attestation) |
 | Lucktemberg, "Agentic AI Security Stack" (book, in progress) | Author's Prior Publication | Primary structural source for this entire document |
 
 ## Appendix B: Acronym Reference
