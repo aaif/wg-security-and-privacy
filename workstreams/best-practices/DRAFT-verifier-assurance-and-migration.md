@@ -46,7 +46,9 @@ The [Attestation Disclosure Checklist in PR #64][checklist] covers recipient aut
 
 **Requirement.** The policy service MUST authenticate and authorize changes, validate policies before admission to the operational store and verify their validity before activation. A rejected submission MUST preserve the stored and active policy state.
 
-**Test.** Record the stored revisions, active policy digest and a control decision. Submit an invalid revision through an authorized test account. Read back the stored and active state independently, then repeat after reload. Confirm that the revisions, digest and control decision are unchanged. A valid authorized update must take effect and leave an audit record.
+**Test.** Choose two valid Evidence inputs. Under the approved policy, one must pass appraisal (`allow`) and the other must fail a specific policy rule (`deny`). An error, timeout or incomplete appraisal cannot satisfy the deny control.
+
+Use an authorized test account to submit an invalid revision. Include a case where a well-formed revision violates an admission rule but would allow both inputs if activated. Require rejection in each case. Independently read back stored and active policy state and run both controls at the M5 checkpoints. Separately confirm that a valid authorized update takes effect and leaves an audit record.
 
 **Implication.** A rejected policy could persist and change a later appraisal after activation or restart. See [GHSA-ffg7-hfjp-rj7v][a6].
 
@@ -66,7 +68,11 @@ The [Attestation Disclosure Checklist in PR #64][checklist] covers recipient aut
 4. **Specify negative tests.** Run the M1–M7 cases below for each applicable profile. Start with a passing control and record the expected outcome, the observed outcome, the build and configuration, and the independent observation used to verify each decision. Explain any exclusion.
 5. **Preserve explicit residual limitations.** Distinguish available fixes from deployed changes. Revalidate previously accepted Endorsements and policies where applicable. Review historical logs for exposure and rotate affected credentials when warranted. Record remaining risks, owners, decisions and review dates. Distinguish formal analysis, software regression, hardware-backed validation and end-to-end observations.
 
+   **Regression testing.** Before deploying each subsequent Verifier update, rerun M1–M7 for every applicable profile on the candidate build and effective configuration. Include cutover and rollback. Apply the same rule to changes in supporting services or configuration that can affect these cases. Do not wait for the next review date. Record the evidence and justify any exclusions as in step 4. Compare results with the last accepted baseline and explain any differences. Deploy only after all applicable cases pass.
+
 ### Acceptance cases
+
+**Test status.** M1–M7 are proposed migration and regression tests. This draft reports no deployment or hardware runs of M1–M7. The cited upstream CI results provide evidence for specific implementation checks.
 
 Use synthetic inputs and isolated test stores. Record the Verifier’s decision and the observable state change separately. If a required observation is missing, mark the case incomplete. A confirmed failure remains a failure even if other observations are missing.
 
@@ -74,7 +80,7 @@ Use synthetic inputs and isolated test stores. Record the Verifier’s decision 
 - **M2 (R6).** A transport-only issuer and a signer missing the required purpose are rejected independently. Neither changes the Endorsement store.
 - **M3 (R7).** Malformed Evidence produces no positive Result. A subsequent valid request succeeds without a restart.
 - **M4 (R7).** Each applicable service accepts a valid request at the documented limit and rejects an over-limit request within its resource budget.
-- **M5 (R8).** A rejected policy submission leaves the operational store, active digest and control decision unchanged after reload.
+- **M5 (R8).** Before submission, independently read back the stored revisions from each persistent policy store and the active policy digest from the running Verifier. Run both R8 controls and record the decisions. Immediately after rejection and again after reload from each store, repeat both readbacks and rerun both controls with fresh Evidence. At each checkpoint, the revisions and digest must match the baseline. The allow control must pass and the deny control must fail on the same policy rule. The submission response cannot substitute for either readback.
 - **M6 (R9).** Synthetic credentials stay out of logs, diagnostics and client responses. Backend details stay out of caller-visible errors.
 - **M7 (R5–R9).** Cutover and rollback preserve the approved profile, policy, trust anchors, processing limits and diagnostic controls. Retired schemes remain unavailable.
 
